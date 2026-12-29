@@ -19,6 +19,7 @@ const userData = {
     message: "",
     file: {
         data: null,
+        
         mime_type: null
     }
 };

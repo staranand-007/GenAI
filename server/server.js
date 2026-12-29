@@ -12,6 +12,8 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const projectRoot = path.join(__dirname, "..");
 
+app.use(express.static(path.join(projectRoot, "public")));
+
 // Initialize Gemini
 const ai = new GoogleGenAI({
     apiKey: process.env.GEMINI_API_KEY
@@ -31,6 +33,10 @@ app.use(express.json({ limit: "10mb" }));
 
 // Server frontend
 app.use(express.static(projectRoot));
+
+app.get("/", (req, res) => {
+    res.sendFile(path.join(projectRoot, "public", "index.html"));
+  });
 
 // Health check
 app.get("/api/health", (req, res) => {
